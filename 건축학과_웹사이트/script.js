@@ -2,13 +2,13 @@
 const projectsData = [
     {
         id: 1,
-        title: "The Void Gallery : 비움의 미술관",
+        title: "빛의 교회 (Church of the Light) - 안도 타다오",
         category: "cultural",
-        year: "2025.Fall (4학년 2학기)",
-        location: "서울시 종로구 삼청동 일대",
-        area: "연면적 2,450 ㎡ / 지하 1층, 지상 3층",
-        structure: "철근콘크리트 구조 + 내후성 강판(Corten Steel)",
-        concept: "도시의 복잡한 시각적 자극을 비워내고, 자연의 빛과 그림자만을 전시의 배경으로 삼는 도심형 갤러리입니다. 사괴석 담장으로 둘러싸인 침상형 중정(Sunken Courtyard)과 최상층 탑라이트(Top-light)를 통해 시간의 흐름에 따라 변화하는 빛의 궤적을 실내로 끌어들였습니다.",
+        year: "1989 / 완공",
+        location: "일본 오사카부 이바라키시 (Ibaraki, Osaka)",
+        area: "연면적 약 113 ㎡ / 지상 1층",
+        structure: "노출 콘크리트 (Exposed Concrete)",
+        concept: "일본의 건축가 안도 타다오가 설계한 대표작으로, 장식과 색채를 배제한 노출 콘크리트 박스 안에 정면 벽체를 십자가 형태로 관통시켜 자연광이 스며들도록 계획한 공간입니다. 어두운 실내와 강렬한 빛의 십자가가 만들어내는 극적인 대비를 통해 빛의 본질과 숭고한 공간감을 경험하게 합니다.",
         images: [
             "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
             "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
