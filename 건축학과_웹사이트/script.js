@@ -146,7 +146,7 @@ function initThreeViewer() {
     scene.background = new THREE.Color(0x0a0c10);
 
     camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-    camera.position.set(24, 16, 30);
+    camera.position.set(10, 22, 46);
 
     // Renderer
     renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -176,37 +176,21 @@ function initThreeViewer() {
     scene.add(dirLight2);
 
     // Architectural Ground Grid
-    const gridHelper = new THREE.GridHelper(50, 50, 0x5eead4, 0x222a35);
+    const gridHelper = new THREE.GridHelper(70, 70, 0x5eead4, 0x222a35);
     gridHelper.position.y = -0.01;
     scene.add(gridHelper);
 
-    // Create Church of the Light Conceptual Mass (1:1:3 Triple-Cube + 15° Diagonal Wall + Cruciform Light)
+    // Create Horizontal Comparative Massing: Church of the Light | Fallingwater | Unite d'Habitation
     massGroup = new THREE.Group();
 
-    const concreteMaterial = new THREE.MeshStandardMaterial({
-        color: 0xcbd5e1,
-        roughness: 0.55,
-        metalness: 0.05
-    });
-
-    const floorMaterial = new THREE.MeshStandardMaterial({
-        color: 0x64748b,
-        roughness: 0.7,
-        metalness: 0.05
-    });
-
-    const wallMaterial = new THREE.MeshStandardMaterial({
-        color: 0x94a3b8,
-        roughness: 0.5,
-        metalness: 0.08
-    });
-
-    const crossLightMaterial = new THREE.MeshStandardMaterial({
-        color: 0x5eead4,
-        emissive: 0x5eead4,
-        emissiveIntensity: 0.9,
-        roughness: 0.1
-    });
+    const concreteMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.55, metalness: 0.05 });
+    const darkConcreteMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.65, metalness: 0.05 });
+    const crossLightMat = new THREE.MeshStandardMaterial({ color: 0x5eead4, emissive: 0x5eead4, emissiveIntensity: 0.9, roughness: 0.1 });
+    const cantileverMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.4, metalness: 0.05 });
+    const stoneCoreMat = new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.85, metalness: 0.05 });
+    const waterMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65, roughness: 0.15 });
+    const uniteBodyMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5, metalness: 0.05 });
+    const uniteAccentMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.45, metalness: 0.08 });
 
     const addPart = (geometry, material, x, y, z, name, rotY = 0) => {
         const mesh = new THREE.Mesh(geometry, material);
@@ -215,42 +199,53 @@ function initThreeViewer() {
         mesh.castShadow = true;
         mesh.receiveShadow = true;
         mesh.name = name;
+        mesh.userData.defaultMaterial = material;
         massGroup.add(mesh);
         return mesh;
     };
 
-    // 1. Sanctuary Floor & Plinth (6 x 18 proportion)
-    addPart(new THREE.BoxGeometry(8.4, 0.5, 20.4), floorMaterial, 0, 0.25, 0, 'floor');
+    // --- 1. Left (x = -18): Church of the Light (빛의 교회) ---
+    const cX = -18;
+    addPart(new THREE.BoxGeometry(6.8, 0.4, 13.6), darkConcreteMat, cX, 0.2, 0, 'church'); // Plinth
+    addPart(new THREE.BoxGeometry(0.35, 4.8, 12), concreteMat, cX - 2.825, 2.8, 0, 'church'); // Left wall
+    addPart(new THREE.BoxGeometry(0.35, 4.8, 12), concreteMat, cX + 2.825, 2.8, 0, 'church'); // Right wall
+    addPart(new THREE.BoxGeometry(6, 4.8, 0.35), concreteMat, cX, 2.8, -5.825, 'church'); // Rear wall
+    addPart(new THREE.BoxGeometry(6, 0.35, 12), concreteMat, cX, 5.025, 0, 'church'); // Roof
+    // 4-quadrant front altar wall leaving cruciform slit
+    const cGap = 0.28;
+    const cQuadW = (6 - cGap) / 2;
+    addPart(new THREE.BoxGeometry(cQuadW, 1.5, 0.35), concreteMat, cX - (cGap / 2 + cQuadW / 2), 4.45, 5.825, 'church');
+    addPart(new THREE.BoxGeometry(cQuadW, 1.5, 0.35), concreteMat, cX + (cGap / 2 + cQuadW / 2), 4.45, 5.825, 'church');
+    addPart(new THREE.BoxGeometry(cQuadW, 3.0, 0.35), concreteMat, cX - (cGap / 2 + cQuadW / 2), 1.9, 5.825, 'church');
+    addPart(new THREE.BoxGeometry(cQuadW, 3.0, 0.35), concreteMat, cX + (cGap / 2 + cQuadW / 2), 1.9, 5.825, 'church');
+    // Glowing Cross Slit + 15° Diagonal Wall
+    addPart(new THREE.BoxGeometry(0.24, 4.5, 0.2), crossLightMat, cX, 2.8, 5.85, 'church');
+    addPart(new THREE.BoxGeometry(5.5, 0.24, 0.2), crossLightMat, cX, 3.55, 5.85, 'church');
+    addPart(new THREE.BoxGeometry(0.35, 5.2, 11.5), uniteAccentMat, cX - 0.5, 2.6, -1.6, 'church', Math.PI / 12);
 
-    // 2. Concrete Box Volume (Left wall, Right wall, Rear wall, Roof, and 4-quadrant Altar Wall)
-    const wallT = 0.4;
-    const boxW = 8;
-    const boxH = 6.2;
-    const boxL = 18;
-    addPart(new THREE.BoxGeometry(wallT, boxH, boxL), concreteMaterial, -boxW / 2 + wallT / 2, boxH / 2 + 0.5, 0, 'box'); // Left
-    addPart(new THREE.BoxGeometry(wallT, boxH, boxL), concreteMaterial, boxW / 2 - wallT / 2, boxH / 2 + 0.5, 0, 'box');  // Right
-    addPart(new THREE.BoxGeometry(boxW, boxH, wallT), concreteMaterial, 0, boxH / 2 + 0.5, -boxL / 2 + wallT / 2, 'box'); // Rear
-    addPart(new THREE.BoxGeometry(boxW, wallT, boxL), concreteMaterial, 0, boxH + 0.5 - wallT / 2, 0, 'box');             // Roof
+    // --- 2. Center (x = 0): Fallingwater (낙수장) ---
+    const fX = 0;
+    addPart(new THREE.BoxGeometry(11, 0.3, 12), waterMat, fX, 0.15, 0.5, 'fallingwater'); // Bear Run stream
+    addPart(new THREE.BoxGeometry(5.5, 1.2, 5.5), stoneCoreMat, fX - 1.5, 0.9, -2.2, 'fallingwater'); // Rock ledge
+    addPart(new THREE.BoxGeometry(2.6, 8.2, 2.8), stoneCoreMat, fX - 0.8, 4.1, -1.8, 'fallingwater'); // Vertical stone core
+    // Cantilevered Horizontal Terraces
+    addPart(new THREE.BoxGeometry(9.2, 0.85, 5.2), cantileverMat, fX + 0.5, 2.6, 1.8, 'fallingwater'); // Main lower terrace
+    addPart(new THREE.BoxGeometry(5.4, 0.85, 7.2), cantileverMat, fX - 1.6, 4.4, 1.2, 'fallingwater'); // Mid perpendicular cantilever
+    addPart(new THREE.BoxGeometry(4.2, 0.75, 4.2), cantileverMat, fX - 0.4, 6.2, -1.0, 'fallingwater'); // Top roof slab
 
-    // Front Altar Wall (z = +8.8) split into 4 quadrants leaving a crisp Cruciform Cross gap
-    const altarZ = boxL / 2 - wallT / 2;
-    const gap = 0.36;
-    const quadW = (boxW - gap) / 2;
-    const upperH = 2.0;
-    const lowerH = boxH - upperH - gap;
-    const upperY = 0.5 + lowerH + gap + upperH / 2;
-    const lowerY = 0.5 + lowerH / 2;
-    addPart(new THREE.BoxGeometry(quadW, upperH, wallT), concreteMaterial, -(gap / 2 + quadW / 2), upperY, altarZ, 'box');
-    addPart(new THREE.BoxGeometry(quadW, upperH, wallT), concreteMaterial, (gap / 2 + quadW / 2), upperY, altarZ, 'box');
-    addPart(new THREE.BoxGeometry(quadW, lowerH, wallT), concreteMaterial, -(gap / 2 + quadW / 2), lowerY, altarZ, 'box');
-    addPart(new THREE.BoxGeometry(quadW, lowerH, wallT), concreteMaterial, (gap / 2 + quadW / 2), lowerY, altarZ, 'box');
-
-    // 3. Cruciform Light Void (Vertical & Horizontal glowing cross slit)
-    addPart(new THREE.BoxGeometry(gap * 0.9, boxH - 0.4, wallT * 0.6), crossLightMaterial, 0, boxH / 2 + 0.5, altarZ + 0.02, 'cross');
-    addPart(new THREE.BoxGeometry(boxW - 0.6, gap * 0.9, wallT * 0.6), crossLightMaterial, 0, 0.5 + lowerH + gap / 2, altarZ + 0.02, 'cross');
-
-    // 4. 15° Diagonal Freestanding Concrete Wall slicing through the box
-    addPart(new THREE.BoxGeometry(0.42, 6.8, 17), wallMaterial, -0.6, 3.4, -2.5, 'wall', Math.PI / 12);
+    // --- 3. Right (x = +18): Unité d'Habitation (유니테 다비타시옹) ---
+    const uX = 18;
+    addPart(new THREE.BoxGeometry(6.8, 0.35, 15.6), darkConcreteMat, uX, 0.175, 0, 'unite'); // Base plinth
+    // Pilotis columns (2 rows x 5 pairs)
+    for (let pz = -5.6; pz <= 5.6; pz += 2.8) {
+        addPart(new THREE.BoxGeometry(0.6, 1.8, 0.7), darkConcreteMat, uX - 1.7, 1.25, pz, 'unite');
+        addPart(new THREE.BoxGeometry(0.6, 1.8, 0.7), darkConcreteMat, uX + 1.7, 1.25, pz, 'unite');
+    }
+    // Main monolithic slab block
+    addPart(new THREE.BoxGeometry(4.8, 7.2, 13.6), uniteBodyMat, uX, 5.75, 0, 'unite');
+    // Rooftop terrace sculptural elements
+    addPart(new THREE.BoxGeometry(2.2, 1.6, 2.2), uniteAccentMat, uX, 10.15, -3.5, 'unite'); // Ventilation stack
+    addPart(new THREE.BoxGeometry(3.2, 1.2, 4.0), uniteAccentMat, uX, 9.95, 2.6, 'unite');  // Roof gymnasium/solarium
 
     scene.add(massGroup);
 
@@ -289,7 +284,7 @@ function initThreeViewer() {
     });
 
     document.getElementById('btn-mode-reset').addEventListener('click', function() {
-        camera.position.set(24, 16, 30);
+        camera.position.set(10, 22, 46);
         controls.target.set(0, 3, 0);
         if (massGroup) massGroup.rotation.y = 0;
         resetMassHighlight();
@@ -369,23 +364,19 @@ function applyLoadedModel(modelScene, modelName) {
     document.getElementById('anno-desc').innerText = `학생의 실제 3D 모델이 뷰어에 성공적으로 적용되었습니다. 마우스 드래그로 회전하거나 확대/축소하여 자유롭게 검토하세요.`;
 }
 
-// 3D Mass Highlight & Spatial Description (Church of the Light)
+// 3D Mass Highlight & Spatial Description (Horizontal Comparative Works)
 const partAnnotations = {
-    box: {
-        title: "노출 콘크리트 박스 (Concrete Box)",
-        desc: "정육면체 3개가 연속된 1:1:3 비례의 순수한 노출 콘크리트 볼륨입니다. 장식과 색채를 배제해 오직 빛과 그림자만이 공간의 주인이 되도록 절제했습니다."
+    church: {
+        title: "빛의 교회 (Church of the Light - 안도 타다오)",
+        desc: "1:1:3 비례의 순수 노출 콘크리트 박스, 정면 제단 벽체의 십자가 빛의 틈, 그리고 15° 사선으로 관통하는 자립형 벽체가 만들어내는 절제된 공간입니다."
     },
-    cross: {
-        title: "빛의 십자가 (Cruciform Light Void)",
-        desc: "제단 정면 콘크리트 벽체를 십자가 형태로 관통시켜 만든 빛의 틈입니다. 유리 프레임 없이 비워진 틈을 통해 자연광이 어두운 내부로 직선 유입됩니다."
+    fallingwater: {
+        title: "낙수장 (Fallingwater - 프랭크 로이드 라이트)",
+        desc: "계곡 수직 석재 코어를 중심으로 사방으로 대담하게 뻗어 나가는 수평 콘크리트 캔틸레버 테라스가 폭포 및 자연 지형과 유기적으로 결합합니다."
     },
-    wall: {
-        title: "15° 사선 관통 벽체 (15° Diagonal Wall)",
-        desc: "주 매스를 15° 각도로 비스듬히 관통하는 자립형 콘크리트 벽체로, 외부에서 내부 예배실로 진입할 때 시선을 전환하고 공간의 긴장감을 형성합니다."
-    },
-    floor: {
-        title: "예배당 기단 & 바닥 (Sanctuary Floor)",
-        desc: "입구에서 제단을 향해 완만하게 내려가는 계단식 바닥 구성으로, 방문객의 시선과 걸음이 자연스럽게 빛의 십자가로 수렴하도록 계획했습니다."
+    unite: {
+        title: "유니테 다비타시옹 (Unité d'Habitation - 르 코르뷔지에)",
+        desc: "거대한 필로티 기둥 위에 들어 올려진 직육면체 주거 매스와 옥상 정원의 조형적 환기탑이 어우러진 근대 집합주거의 원형입니다."
     }
 };
 
@@ -431,44 +422,15 @@ function resetMassHighlight(btnEl) {
         document.querySelector('.part-btn')?.classList.add('active');
     }
 
-    const concreteMaterial = new THREE.MeshStandardMaterial({
-        color: 0xcbd5e1,
-        roughness: 0.55,
-        metalness: 0.05,
-        wireframe: isWireframe
-    });
-
-    const floorMaterial = new THREE.MeshStandardMaterial({
-        color: 0x64748b,
-        roughness: 0.7,
-        metalness: 0.05,
-        wireframe: isWireframe
-    });
-
-    const wallMaterial = new THREE.MeshStandardMaterial({
-        color: 0x94a3b8,
-        roughness: 0.5,
-        metalness: 0.08,
-        wireframe: isWireframe
-    });
-
-    const crossLightMaterial = new THREE.MeshStandardMaterial({
-        color: 0x5eead4,
-        emissive: 0x5eead4,
-        emissiveIntensity: 0.9,
-        roughness: 0.1,
-        wireframe: isWireframe
-    });
-
     massGroup.children.forEach(mesh => {
-        if (mesh.name === 'cross') mesh.material = crossLightMaterial;
-        else if (mesh.name === 'wall') mesh.material = wallMaterial;
-        else if (mesh.name === 'floor') mesh.material = floorMaterial;
-        else mesh.material = concreteMaterial;
+        if (mesh.userData.defaultMaterial) {
+            mesh.material = mesh.userData.defaultMaterial;
+        }
+        mesh.material.wireframe = isWireframe;
     });
 
-    document.getElementById('anno-title').innerText = "빛의 교회 컨셉 매스 (Church of the Light)";
-    document.getElementById('anno-desc').innerText = "1:1:3 비율의 노출 콘크리트 볼륨을 15° 사선 벽체가 관통하며, 정면 벽체의 십자가 틈으로 빛이 유입되는 공간 구성을 3D 매스로 구현했습니다.";
+    document.getElementById('anno-title').innerText = "3대 건축물 수평 매스 비교 (Overall View)";
+    document.getElementById('anno-desc').innerText = "빛의 교회(절제된 콘크리트 박스), 낙수장(수평 캔틸레버), 유니테 다비타시옹(필로티 수직 도시)을 수평 배치해 각 건축의 비례와 구조적 특징을 한눈에 비교합니다.";
 }
 
 // --- 4. Audience-Tailored 30-Sec Briefing Logic ---
