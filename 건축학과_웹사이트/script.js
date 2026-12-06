@@ -16,16 +16,16 @@ const projectsData = [
     },
     {
         id: 2,
-        title: "Vertical Nexus : 수직 입체 보행로 및 복합 도서관",
+        title: "유니테 다비타시옹 (Unité d'Habitation) - 르 코르뷔지에",
         category: "urban",
-        year: "2025.Spring (4학년 1학기)",
-        location: "서울시 용산구 철도차량기지 인근",
-        area: "대지면적 12,000 ㎡ / 연면적 15,300 ㎡",
-        structure: "강구조(Steel Truss) 트러스 브릿지 시스템",
-        concept: "100년 넘게 도심을 동서로 갈라놓았던 지상 철도망 상부를 입체 보행 브릿지로 연결하고, 브릿지 내부에 시민들을 위한 개방형 계단식 도서관을 통합했습니다. 단절된 주거지와 상업지를 잇는 인프라스트럭처이자 입체 공원 역할을 수행합니다.",
+        year: "1952 / 완공",
+        location: "프랑스 마르세유 (Marseille, France)",
+        area: "길이 137m, 폭 24m, 높이 56m / 지상 18층 (337세대)",
+        structure: "노출 콘크리트(Béton Brut) + 필로티(Pilotis) 구조",
+        concept: "근대 건축의 거장 르 코르뷔지에가 전후 주거 문제 해결을 위해 설계한 집합주거의 원형입니다. 거대한 필로티 위에 건물을 들어 올리고, 내부에 상점가(내부 가로)와 복층형 주거 유닛(메조네트), 옥상 정원과 보육시설을 통합한 '수직 정원 도시'이자 브루탈리즘 건축의 기념비적 작품입니다.",
         images: [
-            "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
-            "https://images.unsplash.com/photo-1519999482648-25049ddd37b1?auto=format&fit=crop&w=1200&q=80"
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Marseille_Le_Corbusier.jpg?width=1200",
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Unit%C3%A9_d%27Habitation_de_Marseille_4.JPG?width=1200"
         ]
     },
     {
