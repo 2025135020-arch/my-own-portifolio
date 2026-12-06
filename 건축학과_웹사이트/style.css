@@ -10,8 +10,9 @@
     --accent: #0f766e; /* architectural teal highlight */
     --accent-glow: rgba(15, 118, 110, 0.1);
     --accent-dark: #115e59;
-    --font-heading: 'Space Grotesk', 'Noto Sans KR', sans-serif;
+    --font-heading: 'Cormorant Garamond', 'Noto Serif KR', serif;
     --font-body: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+    --font-tech: 'Space Grotesk', 'Noto Sans KR', sans-serif;
     --radius-lg: 16px;
     --radius-md: 10px;
     --radius-sm: 6px;
@@ -31,7 +32,8 @@ body {
     background-color: var(--bg);
     color: var(--text-primary);
     font-family: var(--font-body);
-    line-height: 1.6;
+    line-height: 1.75;
+    letter-spacing: -0.015em;
     overflow-x: hidden;
     position: relative;
 }
@@ -144,24 +146,25 @@ main {
 }
 
 .hero-tag {
-    font-family: var(--font-heading);
+    font-family: var(--font-tech);
     color: var(--accent);
     font-size: 0.85rem;
-    letter-spacing: 2px;
+    letter-spacing: 2.2px;
     margin-bottom: 1rem;
     font-weight: 600;
 }
 
 .hero-title {
     font-family: var(--font-heading);
-    font-size: 3.4rem;
-    line-height: 1.15;
-    font-weight: 700;
+    font-size: 3.9rem;
+    line-height: 1.08;
+    font-weight: 600;
     margin-bottom: 1.5rem;
-    letter-spacing: -1px;
+    letter-spacing: -0.02em;
 }
 
 .hero-title span {
+    font-style: italic;
     background: linear-gradient(90deg, #0f766e, #0284c7);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
