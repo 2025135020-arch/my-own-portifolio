@@ -146,7 +146,7 @@ function initThreeViewer() {
     scene.background = new THREE.Color(0x0a0c10);
 
     camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-    camera.position.set(18, 12, 24);
+    camera.position.set(24, 16, 30);
 
     // Renderer
     renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -157,6 +157,7 @@ function initThreeViewer() {
 
     // OrbitControls
     controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 3, 0);
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
     controls.maxPolarAngle = Math.PI / 2 - 0.02; // Don't go below ground
@@ -288,7 +289,7 @@ function initThreeViewer() {
     });
 
     document.getElementById('btn-mode-reset').addEventListener('click', function() {
-        camera.position.set(18, 12, 24);
+        camera.position.set(24, 16, 30);
         controls.target.set(0, 3, 0);
         if (massGroup) massGroup.rotation.y = 0;
         resetMassHighlight();
@@ -421,9 +422,14 @@ function highlightPart(partName) {
     }
 }
 
-function resetMassHighlight() {
+function resetMassHighlight(btnEl) {
     if (!massGroup) return;
     document.querySelectorAll('.part-btn').forEach(btn => btn.classList.remove('active'));
+    if (btnEl) {
+        btnEl.classList.add('active');
+    } else {
+        document.querySelector('.part-btn')?.classList.add('active');
+    }
 
     const concreteMaterial = new THREE.MeshStandardMaterial({
         color: 0xcbd5e1,
