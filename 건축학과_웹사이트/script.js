@@ -204,8 +204,8 @@ function initThreeViewer() {
         return mesh;
     };
 
-    // --- 1. Left (x = -18): Church of the Light (빛의 교회) ---
-    const cX = -18;
+    // --- 1. Left (x = -14): Church of the Light (빛의 교회) ---
+    const cX = -14;
     addPart(new THREE.BoxGeometry(6.8, 0.4, 13.6), darkConcreteMat, cX, 0.2, 0, 'church'); // Plinth
     addPart(new THREE.BoxGeometry(0.35, 4.8, 12), concreteMat, cX - 2.825, 2.8, 0, 'church'); // Left wall
     addPart(new THREE.BoxGeometry(0.35, 4.8, 12), concreteMat, cX + 2.825, 2.8, 0, 'church'); // Right wall
@@ -233,8 +233,8 @@ function initThreeViewer() {
     addPart(new THREE.BoxGeometry(5.4, 0.85, 7.2), cantileverMat, fX - 1.6, 4.4, 1.2, 'fallingwater'); // Mid perpendicular cantilever
     addPart(new THREE.BoxGeometry(4.2, 0.75, 4.2), cantileverMat, fX - 0.4, 6.2, -1.0, 'fallingwater'); // Top roof slab
 
-    // --- 3. Right (x = +18): Unité d'Habitation (유니테 다비타시옹) ---
-    const uX = 18;
+    // --- 3. Right (x = +14): Unité d'Habitation (유니테 다비타시옹) ---
+    const uX = 14;
     addPart(new THREE.BoxGeometry(6.8, 0.35, 15.6), darkConcreteMat, uX, 0.175, 0, 'unite'); // Base plinth
     // Pilotis columns (2 rows x 5 pairs)
     for (let pz = -5.6; pz <= 5.6; pz += 2.8) {
@@ -248,6 +248,25 @@ function initThreeViewer() {
     addPart(new THREE.BoxGeometry(3.2, 1.2, 4.0), uniteAccentMat, uX, 9.95, 2.6, 'unite');  // Roof gymnasium/solarium
 
     scene.add(massGroup);
+
+    function fitCameraToOverallView() {
+        if (!massGroup || !container) return;
+        const box = new THREE.Box3().setFromObject(massGroup);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+
+        const fovRad = THREE.MathUtils.degToRad(camera.fov);
+        const aspect = Math.max(container.clientWidth / Math.max(container.clientHeight, 1), 0.5);
+        const fitHeightDist = (size.y / 2) / Math.tan(fovRad / 2);
+        const fitWidthDist = (size.x / 2) / (Math.tan(fovRad / 2) * aspect);
+        const dist = Math.max(fitHeightDist, fitWidthDist) * 1.25 + size.z * 0.45;
+
+        camera.position.set(center.x + dist * 0.12, center.y + dist * 0.46, center.z + dist);
+        controls.target.copy(center);
+        controls.update();
+    }
+
+    fitCameraToOverallView();
 
     // Resize Handler
     window.addEventListener('resize', () => {
@@ -284,9 +303,8 @@ function initThreeViewer() {
     });
 
     document.getElementById('btn-mode-reset').addEventListener('click', function() {
-        camera.position.set(10, 22, 46);
-        controls.target.set(0, 3, 0);
         if (massGroup) massGroup.rotation.y = 0;
+        fitCameraToOverallView();
         resetMassHighlight();
     });
 
@@ -355,6 +373,25 @@ function applyLoadedModel(modelScene, modelName) {
     massGroup = new THREE.Group();
     massGroup.add(modelScene);
     scene.add(massGroup);
+
+    function fitCameraToOverallView() {
+        if (!massGroup || !container) return;
+        const box = new THREE.Box3().setFromObject(massGroup);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+
+        const fovRad = THREE.MathUtils.degToRad(camera.fov);
+        const aspect = Math.max(container.clientWidth / Math.max(container.clientHeight, 1), 0.5);
+        const fitHeightDist = (size.y / 2) / Math.tan(fovRad / 2);
+        const fitWidthDist = (size.x / 2) / (Math.tan(fovRad / 2) * aspect);
+        const dist = Math.max(fitHeightDist, fitWidthDist) * 1.25 + size.z * 0.45;
+
+        camera.position.set(center.x + dist * 0.12, center.y + dist * 0.46, center.z + dist);
+        controls.target.copy(center);
+        controls.update();
+    }
+
+    fitCameraToOverallView();
 
     // Fit camera view
     camera.position.set(25, 20, 30);
