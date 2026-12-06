@@ -56,7 +56,7 @@ function openProjectModal(id) {
             <h2 style="font-family: var(--font-heading); font-size: 2rem; margin: 0.4rem 0 1rem 0;">${project.title}</h2>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; background: rgba(0,0,0,0.3); padding: 1.2rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; background: rgba(15, 23, 42, 0.04); padding: 1.2rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
             <div><strong>대지위치:</strong> <span style="color: var(--text-secondary);">${project.location}</span></div>
             <div><strong>규모/면적:</strong> <span style="color: var(--text-secondary);">${project.area}</span></div>
             <div style="grid-column: span 2;"><strong>구조 및 재료:</strong> <span style="color: var(--text-secondary);">${project.structure}</span></div>
@@ -86,6 +86,34 @@ function closeProjectModal(e) {
     if (!e || e.target.id === 'project-modal' || e.target.classList.contains('btn-close') || e.target.tagName === 'A') {
         document.getElementById('project-modal').classList.remove('show');
     }
+}
+
+function openAboutModal(e) {
+    if (e) e.preventDefault();
+
+    const modalBody = document.getElementById('modal-content-body');
+    modalBody.innerHTML = `
+        <div style="margin-bottom: 1.5rem;">
+            <span style="color: var(--accent); font-size: 0.85rem; font-weight: 600;">ABOUT US</span>
+            <h2 style="font-family: var(--font-heading); font-size: 2rem; margin: 0.4rem 0 1rem 0;">신구대학교 건축학과 이윤서</h2>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; background: rgba(15, 23, 42, 0.04); padding: 1.2rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+            <div><strong>소속:</strong> <span style="color: var(--text-secondary);">신구대학교 건축학과</span></div>
+            <div><strong>이름:</strong> <span style="color: var(--text-secondary);">이윤서</span></div>
+            <div style="grid-column: span 2;"><strong>이메일:</strong> <span style="color: var(--text-secondary);">2025135020@g.shingu.ac.kr</span></div>
+        </div>
+
+        <div>
+            <h4 style="margin-bottom: 0.5rem; color: var(--accent);">소개 (Introduction)</h4>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                빛과 공허(Void), 그리고 도시의 물리적 연속성을 탐구하는 신구대학교 건축학과 이윤서의 포트폴리오입니다.
+                단순한 형태적 미학을 넘어 사람과 커뮤니티가 호흡하는 장소성을 설계합니다.
+            </p>
+        </div>
+    `;
+
+    document.getElementById('project-modal').classList.add('show');
 }
 
 // --- 2. Filter Button Logic ---

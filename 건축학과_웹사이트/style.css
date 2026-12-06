@@ -1,15 +1,15 @@
 :root {
-    --bg: #0d0f12;
-    --surface: #14181f;
-    --surface-hover: #1c222b;
-    --border: rgba(255, 255, 255, 0.08);
-    --border-accent: rgba(94, 234, 212, 0.3);
-    --text-primary: #f3f4f6;
-    --text-secondary: #9ca3af;
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --surface-hover: #f1f5f9;
+    --border: rgba(15, 23, 42, 0.1);
+    --border-accent: rgba(15, 118, 110, 0.35);
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
     --text-muted: #6b7280;
-    --accent: #5eead4; /* architectural teal/cyan highlight */
-    --accent-glow: rgba(94, 234, 212, 0.15);
-    --accent-dark: #0f766e;
+    --accent: #0f766e; /* architectural teal highlight */
+    --accent-glow: rgba(15, 118, 110, 0.1);
+    --accent-dark: #115e59;
     --font-heading: 'Space Grotesk', 'Noto Sans KR', sans-serif;
     --font-body: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
     --radius-lg: 16px;
@@ -44,8 +44,8 @@ body {
     width: 100vw;
     height: 100vh;
     background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
     background-size: 40px 40px;
     pointer-events: none;
     z-index: 0;
@@ -61,7 +61,7 @@ body {
     align-items: center;
     padding: 1.2rem 3rem;
     backdrop-filter: blur(12px);
-    background: rgba(13, 15, 18, 0.85);
+    background: rgba(255, 255, 255, 0.9);
     border-bottom: 1px solid var(--border);
 }
 
@@ -88,7 +88,7 @@ body {
     font-size: 0.65rem;
     padding: 2px 8px;
     border-radius: 20px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(15, 23, 42, 0.05);
     color: var(--text-muted);
     font-weight: 600;
     border: 1px solid var(--border);
@@ -116,7 +116,7 @@ body {
 .btn-nav {
     padding: 0.5rem 1.2rem;
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(15, 23, 42, 0.04);
     border: 1px solid var(--border);
 }
 
@@ -162,7 +162,7 @@ main {
 }
 
 .hero-title span {
-    background: linear-gradient(90deg, #5eead4, #38bdf8);
+    background: linear-gradient(90deg, #0f766e, #0284c7);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -184,7 +184,7 @@ main {
 .btn-primary {
     display: inline-block;
     background: var(--accent);
-    color: #0b1317;
+    color: #ffffff;
     font-weight: 600;
     padding: 0.85rem 1.8rem;
     border-radius: var(--radius-sm);
@@ -199,7 +199,7 @@ main {
 }
 
 .btn-secondary {
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(15, 23, 42, 0.04);
     color: var(--text-primary);
     border: 1px solid var(--border);
     padding: 0.85rem 1.8rem;
@@ -306,8 +306,8 @@ main {
 }
 
 .filter-btn.active, .filter-btn:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--text-primary);
+    background: var(--accent-glow);
+    color: var(--accent);
 }
 
 .projects-grid {
@@ -413,9 +413,9 @@ main {
 
 .badge-blue {
     font-size: 0.75rem;
-    background: rgba(56, 189, 248, 0.12);
-    color: #38bdf8;
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: rgba(2, 132, 199, 0.1);
+    color: #0284c7;
+    border: 1px solid rgba(2, 132, 199, 0.25);
     padding: 4px 12px;
     border-radius: 20px;
     margin-bottom: 0.8rem;
@@ -451,7 +451,7 @@ main {
     flex-direction: column;
     justify-content: space-between;
     border-left: 1px solid var(--border);
-    background: rgba(20, 24, 31, 0.95);
+    background: var(--surface);
 }
 
 .control-title {
@@ -469,7 +469,7 @@ main {
 }
 
 .v-btn {
-    background: rgba(255, 255, 255, 0.04);
+    background: #ffffff;
     border: 1px solid var(--border);
     color: var(--text-primary);
     padding: 0.65rem 1rem;
@@ -488,17 +488,17 @@ main {
 
 .upload-btn {
     border-style: dashed;
-    border-color: rgba(94, 234, 212, 0.4);
-    background: rgba(94, 234, 212, 0.05);
+    border-color: var(--border-accent);
+    background: rgba(15, 118, 110, 0.05);
 }
 
 .upload-btn:hover {
-    background: rgba(94, 234, 212, 0.15);
+    background: var(--accent-glow);
     border-color: var(--accent);
 }
 
 .model-guide-notice {
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(15, 23, 42, 0.03);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     padding: 0.8rem;
@@ -521,10 +521,10 @@ main {
 }
 
 .model-guide-notice code {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(15, 23, 42, 0.06);
     padding: 2px 5px;
     border-radius: 4px;
-    color: #38bdf8;
+    color: #0284c7;
     font-family: monospace;
 }
 
@@ -553,8 +553,8 @@ main {
 
 /* 3D Mass Annotation Card */
 .mass-annotation-box {
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(94, 234, 212, 0.25);
+    background: #ffffff;
+    border: 1px solid var(--border-accent);
     border-radius: var(--radius-sm);
     padding: 1.2rem;
     margin: 1.2rem 0;
@@ -574,7 +574,7 @@ main {
     font-family: var(--font-heading);
     font-size: 1.05rem;
     margin-bottom: 0.5rem;
-    color: #fff;
+    color: var(--text-primary);
 }
 
 .mass-annotation-box p {
@@ -590,7 +590,7 @@ main {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 2.5rem;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
 }
 
 .rationale-header {
@@ -618,7 +618,7 @@ main {
 }
 
 .r-tab {
-    background: rgba(255, 255, 255, 0.03);
+    background: #ffffff;
     border: 1px solid var(--border);
     color: var(--text-secondary);
     padding: 0.65rem 1.2rem;
@@ -642,7 +642,7 @@ main {
 }
 
 .briefing-box {
-    background: rgba(0, 0, 0, 0.35);
+    background: #ffffff;
     border: 1px solid var(--border);
     border-left: 3px solid var(--accent);
     border-radius: var(--radius-sm);
@@ -663,7 +663,7 @@ main {
     font-family: var(--font-heading);
     font-size: 1.4rem;
     margin-bottom: 1.2rem;
-    color: #fff;
+    color: var(--text-primary);
     line-height: 1.4;
 }
 
@@ -711,7 +711,7 @@ main {
 }
 
 .wf-item {
-    background: rgba(255, 255, 255, 0.02);
+    background: #ffffff;
     border: 1px solid var(--border);
     padding: 1.2rem;
     border-radius: var(--radius-sm);
@@ -731,7 +731,7 @@ main {
     font-family: var(--font-heading);
     display: block;
     margin-bottom: 0.5rem;
-    color: #fff;
+    color: var(--text-primary);
 }
 
 .wf-item p {
@@ -745,7 +745,7 @@ main {
 .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.85);
+    background: rgba(15, 23, 42, 0.45);
     backdrop-filter: blur(8px);
     z-index: 200;
     display: none;
@@ -759,7 +759,7 @@ main {
 }
 
 .modal-box {
-    background: var(--surface);
+    background: #ffffff;
     border: 1px solid var(--border-accent);
     border-radius: var(--radius-lg);
     width: 100%;
@@ -782,14 +782,14 @@ main {
 }
 
 .btn-close:hover {
-    color: #fff;
+    color: var(--text-primary);
 }
 
 /* Footer */
 .footer {
     border-top: 1px solid var(--border);
     padding: 4rem 2rem 2rem 2rem;
-    background: #090a0d;
+    background: var(--surface);
 }
 
 .footer-inner {
