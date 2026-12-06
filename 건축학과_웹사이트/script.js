@@ -10,8 +10,8 @@ const projectsData = [
         structure: "노출 콘크리트 (Exposed Concrete)",
         concept: "일본의 건축가 안도 타다오가 설계한 대표작으로, 장식과 색채를 배제한 노출 콘크리트 박스 안에 정면 벽체를 십자가 형태로 관통시켜 자연광이 스며들도록 계획한 공간입니다. 어두운 실내와 강렬한 빛의 십자가가 만들어내는 극적인 대비를 통해 빛의 본질과 숭고한 공간감을 경험하게 합니다.",
         images: [
-            "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
-            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Church_of_Light.JPG?width=1200",
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Church_of_the_Light_exterior.jpg?width=1200"
         ]
     },
     {
