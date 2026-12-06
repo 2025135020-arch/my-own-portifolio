@@ -146,7 +146,7 @@ function initThreeViewer() {
     scene.background = new THREE.Color(0x0a0c10);
 
     camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-    camera.position.set(25, 20, 30);
+    camera.position.set(18, 12, 24);
 
     // Renderer
     renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -179,49 +179,77 @@ function initThreeViewer() {
     gridHelper.position.y = -0.01;
     scene.add(gridHelper);
 
-    // Create Architectural Conceptual Masses (Simulation of Blender glTF export)
+    // Create Church of the Light Conceptual Mass (1:1:3 Triple-Cube + 15° Diagonal Wall + Cruciform Light)
     massGroup = new THREE.Group();
 
-    const clayMaterial = new THREE.MeshStandardMaterial({
-        color: 0xe2e8f0,
-        roughness: 0.3,
-        metalness: 0.1
+    const concreteMaterial = new THREE.MeshStandardMaterial({
+        color: 0xcbd5e1,
+        roughness: 0.55,
+        metalness: 0.05
     });
 
-    const glassMaterial = new THREE.MeshPhysicalMaterial({
+    const floorMaterial = new THREE.MeshStandardMaterial({
+        color: 0x64748b,
+        roughness: 0.7,
+        metalness: 0.05
+    });
+
+    const wallMaterial = new THREE.MeshStandardMaterial({
+        color: 0x94a3b8,
+        roughness: 0.5,
+        metalness: 0.08
+    });
+
+    const crossLightMaterial = new THREE.MeshStandardMaterial({
         color: 0x5eead4,
-        transparent: true,
-        opacity: 0.45,
-        roughness: 0.1,
-        transmission: 0.6
+        emissive: 0x5eead4,
+        emissiveIntensity: 0.9,
+        roughness: 0.1
     });
 
-    // Mass 1: Main Podium
-    const podium = new THREE.Mesh(new THREE.BoxGeometry(16, 3, 12), clayMaterial);
-    podium.position.set(0, 1.5, 0);
-    podium.castShadow = true;
-    podium.receiveShadow = true;
-    podium.name = 'podium';
-    massGroup.add(podium);
+    const addPart = (geometry, material, x, y, z, name, rotY = 0) => {
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.position.set(x, y, z);
+        if (rotY) mesh.rotation.y = rotY;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.name = name;
+        massGroup.add(mesh);
+        return mesh;
+    };
 
-    // Mass 2: Tower Block (Cantilever)
-    const tower = new THREE.Mesh(new THREE.BoxGeometry(8, 10, 8), clayMaterial);
-    tower.position.set(-2, 8, 1);
-    tower.castShadow = true;
-    tower.name = 'tower';
-    massGroup.add(tower);
+    // 1. Sanctuary Floor & Plinth (6 x 18 proportion)
+    addPart(new THREE.BoxGeometry(8.4, 0.5, 20.4), floorMaterial, 0, 0.25, 0, 'floor');
 
-    // Mass 3: Glass Atrium / Void Connector
-    const atrium = new THREE.Mesh(new THREE.BoxGeometry(6, 7, 7), glassMaterial);
-    atrium.position.set(4, 5, -1);
-    atrium.name = 'atrium';
-    massGroup.add(atrium);
+    // 2. Concrete Box Volume (Left wall, Right wall, Rear wall, Roof, and 4-quadrant Altar Wall)
+    const wallT = 0.4;
+    const boxW = 8;
+    const boxH = 6.2;
+    const boxL = 18;
+    addPart(new THREE.BoxGeometry(wallT, boxH, boxL), concreteMaterial, -boxW / 2 + wallT / 2, boxH / 2 + 0.5, 0, 'box'); // Left
+    addPart(new THREE.BoxGeometry(wallT, boxH, boxL), concreteMaterial, boxW / 2 - wallT / 2, boxH / 2 + 0.5, 0, 'box');  // Right
+    addPart(new THREE.BoxGeometry(boxW, boxH, wallT), concreteMaterial, 0, boxH / 2 + 0.5, -boxL / 2 + wallT / 2, 'box'); // Rear
+    addPart(new THREE.BoxGeometry(boxW, wallT, boxL), concreteMaterial, 0, boxH + 0.5 - wallT / 2, 0, 'box');             // Roof
 
-    // Mass 4: Floating Roof Canopy
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(18, 0.4, 14), clayMaterial);
-    roof.position.set(0, 13.2, 0);
-    roof.name = 'roof';
-    massGroup.add(roof);
+    // Front Altar Wall (z = +8.8) split into 4 quadrants leaving a crisp Cruciform Cross gap
+    const altarZ = boxL / 2 - wallT / 2;
+    const gap = 0.36;
+    const quadW = (boxW - gap) / 2;
+    const upperH = 2.0;
+    const lowerH = boxH - upperH - gap;
+    const upperY = 0.5 + lowerH + gap + upperH / 2;
+    const lowerY = 0.5 + lowerH / 2;
+    addPart(new THREE.BoxGeometry(quadW, upperH, wallT), concreteMaterial, -(gap / 2 + quadW / 2), upperY, altarZ, 'box');
+    addPart(new THREE.BoxGeometry(quadW, upperH, wallT), concreteMaterial, (gap / 2 + quadW / 2), upperY, altarZ, 'box');
+    addPart(new THREE.BoxGeometry(quadW, lowerH, wallT), concreteMaterial, -(gap / 2 + quadW / 2), lowerY, altarZ, 'box');
+    addPart(new THREE.BoxGeometry(quadW, lowerH, wallT), concreteMaterial, (gap / 2 + quadW / 2), lowerY, altarZ, 'box');
+
+    // 3. Cruciform Light Void (Vertical & Horizontal glowing cross slit)
+    addPart(new THREE.BoxGeometry(gap * 0.9, boxH - 0.4, wallT * 0.6), crossLightMaterial, 0, boxH / 2 + 0.5, altarZ + 0.02, 'cross');
+    addPart(new THREE.BoxGeometry(boxW - 0.6, gap * 0.9, wallT * 0.6), crossLightMaterial, 0, 0.5 + lowerH + gap / 2, altarZ + 0.02, 'cross');
+
+    // 4. 15° Diagonal Freestanding Concrete Wall slicing through the box
+    addPart(new THREE.BoxGeometry(0.42, 6.8, 17), wallMaterial, -0.6, 3.4, -2.5, 'wall', Math.PI / 12);
 
     scene.add(massGroup);
 
@@ -260,8 +288,8 @@ function initThreeViewer() {
     });
 
     document.getElementById('btn-mode-reset').addEventListener('click', function() {
-        camera.position.set(25, 20, 30);
-        controls.target.set(0, 5, 0);
+        camera.position.set(18, 12, 24);
+        controls.target.set(0, 3, 0);
         if (massGroup) massGroup.rotation.y = 0;
         resetMassHighlight();
     });
@@ -340,23 +368,23 @@ function applyLoadedModel(modelScene, modelName) {
     document.getElementById('anno-desc').innerText = `학생의 실제 3D 모델이 뷰어에 성공적으로 적용되었습니다. 마우스 드래그로 회전하거나 확대/축소하여 자유롭게 검토하세요.`;
 }
 
-// 3D Mass Highlight & Spatial Description
+// 3D Mass Highlight & Spatial Description (Church of the Light)
 const partAnnotations = {
-    podium: {
-        title: "기단부 (Public Podium)",
-        desc: "지상 1~2층에 위치하며 전면 보행 가로에 완전히 개방된 시민 커뮤니티 라운지 및 전시 홀입니다. 중량감 있는 석재 마감으로 도시 가로와 안정적인 접지면을 형성합니다."
+    box: {
+        title: "노출 콘크리트 박스 (Concrete Box)",
+        desc: "정육면체 3개가 연속된 1:1:3 비례의 순수한 노출 콘크리트 볼륨입니다. 장식과 색채를 배제해 오직 빛과 그림자만이 공간의 주인이 되도록 절제했습니다."
     },
-    tower: {
-        title: "캔틸레버 매스 (Cantilever Tower)",
-        desc: "하부 기단에서 4.5m 돌출된 캔틸레버 구조로 하부에 그늘진 진입 필로티를 형성하며, 상층부는 집중 연구 및 도서 열람실로 분리 배치하여 프라이버시를 확보했습니다."
+    cross: {
+        title: "빛의 십자가 (Cruciform Light Void)",
+        desc: "제단 정면 콘크리트 벽체를 십자가 형태로 관통시켜 만든 빛의 틈입니다. 유리 프레임 없이 비워진 틈을 통해 자연광이 어두운 내부로 직선 유입됩니다."
     },
-    atrium: {
-        title: "유리 아트리움 (Light Void)",
-        desc: "타워와 포디움을 관통하는 투명 유리 수직 코어로, 지하 선큰(Sunken) 공간까지 자연광을 굴절 투과시키고 공기의 부력 환기(Stack Effect)를 유도합니다."
+    wall: {
+        title: "15° 사선 관통 벽체 (15° Diagonal Wall)",
+        desc: "주 매스를 15° 각도로 비스듬히 관통하는 자립형 콘크리트 벽체로, 외부에서 내부 예배실로 진입할 때 시선을 전환하고 공간의 긴장감을 형성합니다."
     },
-    roof: {
-        title: "플로팅 캐노피 (Floating Roof Canopy)",
-        desc: "수평성을 극대화한 경량 지붕으로 상부 일사열을 차단하고 옥상 테라스 정원에 조망형 쉼터를 제공합니다."
+    floor: {
+        title: "예배당 기단 & 바닥 (Sanctuary Floor)",
+        desc: "입구에서 제단을 향해 완만하게 내려가는 계단식 바닥 구성으로, 방문객의 시선과 걸음이 자연스럽게 빛의 십자가로 수렴하도록 계획했습니다."
     }
 };
 
@@ -397,28 +425,44 @@ function resetMassHighlight() {
     if (!massGroup) return;
     document.querySelectorAll('.part-btn').forEach(btn => btn.classList.remove('active'));
 
-    const clayMaterial = new THREE.MeshStandardMaterial({
-        color: 0xe2e8f0,
-        roughness: 0.3,
-        metalness: 0.1,
+    const concreteMaterial = new THREE.MeshStandardMaterial({
+        color: 0xcbd5e1,
+        roughness: 0.55,
+        metalness: 0.05,
         wireframe: isWireframe
     });
 
-    const glassMaterial = new THREE.MeshPhysicalMaterial({
+    const floorMaterial = new THREE.MeshStandardMaterial({
+        color: 0x64748b,
+        roughness: 0.7,
+        metalness: 0.05,
+        wireframe: isWireframe
+    });
+
+    const wallMaterial = new THREE.MeshStandardMaterial({
+        color: 0x94a3b8,
+        roughness: 0.5,
+        metalness: 0.08,
+        wireframe: isWireframe
+    });
+
+    const crossLightMaterial = new THREE.MeshStandardMaterial({
         color: 0x5eead4,
-        transparent: true,
-        opacity: 0.45,
+        emissive: 0x5eead4,
+        emissiveIntensity: 0.9,
         roughness: 0.1,
-        transmission: 0.6,
         wireframe: isWireframe
     });
 
     massGroup.children.forEach(mesh => {
-        mesh.material = (mesh.name === 'atrium') ? glassMaterial : clayMaterial;
+        if (mesh.name === 'cross') mesh.material = crossLightMaterial;
+        else if (mesh.name === 'wall') mesh.material = wallMaterial;
+        else if (mesh.name === 'floor') mesh.material = floorMaterial;
+        else mesh.material = concreteMaterial;
     });
 
-    document.getElementById('anno-title').innerText = "전체 매스 (Overall Massing)";
-    document.getElementById('anno-desc').innerText = "포디움과 타워, 유리 보이드의 중첩을 통해 도심 공공성과 내부 프로그램의 프라이버시를 동시에 확보한 입체 배치 계획입니다.";
+    document.getElementById('anno-title').innerText = "빛의 교회 컨셉 매스 (Church of the Light)";
+    document.getElementById('anno-desc').innerText = "1:1:3 비율의 노출 콘크리트 볼륨을 15° 사선 벽체가 관통하며, 정면 벽체의 십자가 틈으로 빛이 유입되는 공간 구성을 3D 매스로 구현했습니다.";
 }
 
 // --- 4. Audience-Tailored 30-Sec Briefing Logic ---
