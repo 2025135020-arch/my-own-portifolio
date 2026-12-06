@@ -30,16 +30,16 @@ const projectsData = [
     },
     {
         id: 3,
-        title: "Courtyard In-between : 사유의 중정 주택",
+        title: "낙수장 (Fallingwater) - 프랭크 로이드 라이트",
         category: "residential",
-        year: "2024.Fall (3학년 2학기)",
-        location: "경기도 파주시 헤이리 예술마을",
-        area: "연면적 320 ㎡ / 지상 2층",
-        structure: "중목구조(Glulam) + 삼나무 탄화목 외벽",
-        concept: "할아버지, 부모, 손자 3세대가 함께 거주하되 독립적인 프라이버시를 유지하도록 ㄷ자형 매스 배치를 적용했습니다. 중심의 비워진 중정을 매개로 시선은 교차하지만 물리적 동선은 층별로 완충 공간을 거쳐 자연과 호흡하도록 계획했습니다.",
+        year: "1939 / 완공",
+        location: "미국 펜실베이니아주 베어런 (Mill Run, Pennsylvania)",
+        area: "연면적 약 495 ㎡ (본관·게스트하우스 포함)",
+        structure: "철근콘크리트 캔틸레버(Cantilever) + 현지 사암(Sandstone)",
+        concept: "미국의 거장 프랭크 로이드 라이트가 자연과 건축의 완벽한 조화를 추구하며 설계한 '유기적 건축'의 걸작입니다. 계곡의 폭포 바로 위에 수평으로 뻗어 나온 대담한 콘크리트 캔틸레버 테라스와 현지에서 채취한 자연석 벽체가 어우러져, 건물이 대지 위에 놓인 것이 아니라 자연의 일부로 자라난 듯한 공간 경험을 선사합니다.",
         images: [
-            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-            "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80"
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Fallingwater_2007.jpg?width=1200",
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Frank_Lloyd_Wright_-_Fallingwater_interior_2.JPG?width=1200"
         ]
     }
 ];
