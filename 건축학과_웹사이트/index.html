@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,13 +8,16 @@
     <!-- Google Fonts: Architectural Editorial Serif & Swiss Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <!-- Three.js CDN & GLTFLoader for Interactive 3D Massing Viewer -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 </head>
+
 <body>
     <!-- Background Architectural Grid Line Effect -->
     <div class="blueprint-grid"></div>
@@ -44,7 +48,8 @@
                     <span>Life &amp; Nature.</span>
                 </h1>
                 <p class="hero-desc">
-                    빛의 교회, 낙수장, 유니테 다비타시옹에서 드러나는 자연과의 조화, 재료의 물성, 비례와 질서에 깊은 관심을 가지고 있습니다. 공간이 사람의 움직임과 시선, 일상의 흐름에 미치는 영향을 고민하며, 명확한 구조 위에 진정성 있는 이야기를 담은 작업을 제작하며 건축을 탐구하는 학생입니다.
+                    빛의 교회, 낙수장, 유니테 다비타시옹에서 드러나는 자연과의 조화, 재료의 물성, 비례와 질서에 깊은 관심을 가지고 있습니다. 공간이 사람의 움직임과 시선, 일상의 흐름에 미치는
+                    영향을 고민하며, 명확한 구조 위에 진정성 있는 이야기를 담은 작업을 제작하며 건축을 탐구하는 학생입니다.
                 </p>
                 <div class="hero-actions">
                     <a href="#projects" class="btn-primary">작품 둘러보기</a>
@@ -75,7 +80,8 @@
                 <!-- Project 1 -->
                 <article class="project-card" data-category="cultural" onclick="openProjectModal(1)">
                     <div class="project-thumb">
-                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Church_of_Light.JPG?width=1000" alt="빛의 교회 - 안도 타다오" loading="lazy">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Church_of_Light.JPG?width=1000"
+                            alt="빛의 교회 - 안도 타다오" loading="lazy">
                         <div class="project-overlay">
                             <span>상세 다이어그램 & 해설 보기 ↗</span>
                         </div>
@@ -93,7 +99,8 @@
                 <!-- Project 2 -->
                 <article class="project-card" data-category="urban" onclick="openProjectModal(2)">
                     <div class="project-thumb">
-                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Marseille_Le_Corbusier.jpg?width=1000" alt="유니테 다비타시옹 - 르 코르뷔지에" loading="lazy">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Marseille_Le_Corbusier.jpg?width=1000"
+                            alt="유니테 다비타시옹 - 르 코르뷔지에" loading="lazy">
                         <div class="project-overlay">
                             <span>상세 다이어그램 & 해설 보기 ↗</span>
                         </div>
@@ -111,7 +118,8 @@
                 <!-- Project 3 -->
                 <article class="project-card" data-category="residential" onclick="openProjectModal(3)">
                     <div class="project-thumb">
-                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fallingwater_2007.jpg?width=1000" alt="낙수장 - 프랭크 로이드 라이트" loading="lazy">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fallingwater_2007.jpg?width=1000"
+                            alt="낙수장 - 프랭크 로이드 라이트" loading="lazy">
                         <div class="project-overlay">
                             <span>상세 다이어그램 & 해설 보기 ↗</span>
                         </div>
@@ -146,9 +154,11 @@
                             <button class="v-btn" id="btn-mode-rotate">Auto Rotate ON</button>
                             <button class="v-btn" id="btn-mode-reset">Reset View</button>
                             <!-- GLTF/GLB Upload -->
-                            <label class="v-btn upload-btn" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between;">
+                            <label class="v-btn upload-btn"
+                                style="cursor: pointer; display: flex; align-items: center; justify-content: space-between;">
                                 <span>📁 내 3D 모델 업로드 (.glb/.gltf)</span>
-                                <input type="file" id="gltf-file-input" accept=".glb,.gltf" style="display: none;" onchange="handleModelUpload(event)">
+                                <input type="file" id="gltf-file-input" accept=".glb,.gltf" style="display: none;"
+                                    onchange="handleModelUpload(event)">
                             </label>
                             <div class="model-guide-notice">
                                 <span class="guide-badge">💡 3D 모델 최적화 권장사항</span>
@@ -160,17 +170,22 @@
 
                         <p class="control-title" style="margin-top: 1.5rem;">EXPLORE KEY ELEMENTS</p>
                         <div class="control-panel">
-                            <button class="v-btn part-btn active" onclick="resetMassHighlight(this)">🌐 전체 매스 보기 (All 3 Works)</button>
-                            <button class="v-btn part-btn" onclick="highlightPart('church')">✨ 빛의 교회 (Church of the Light)</button>
-                            <button class="v-btn part-btn" onclick="highlightPart('fallingwater')">🌊 낙수장 (Fallingwater)</button>
-                            <button class="v-btn part-btn" onclick="highlightPart('unite')">🏢 유니테 다비타시옹 (Unité d'Habitation)</button>
+                            <button class="v-btn part-btn active" onclick="resetMassHighlight(this)">🌐 전체 매스 보기 (All 3
+                                Works)</button>
+                            <button class="v-btn part-btn" onclick="highlightPart('church')">✨ 빛의 교회 (Church of the
+                                Light)</button>
+                            <button class="v-btn part-btn" onclick="highlightPart('fallingwater')">🌊 낙수장
+                                (Fallingwater)</button>
+                            <button class="v-btn part-btn" onclick="highlightPart('unite')">🏢 유니테 다비타시옹 (Unité
+                                d'Habitation)</button>
                         </div>
                     </div>
 
                     <div class="mass-annotation-box" id="mass-annotation">
                         <span class="anno-tag">ARCHITECTURAL COMPARISON</span>
                         <h4 id="anno-title">3대 건축물 수평 매스 비교 (Overall View)</h4>
-                        <p id="anno-desc">빛의 교회(절제된 콘크리트 박스), 낙수장(수평 캔틸레버), 유니테 다비타시옹(필로티 수직 도시)을 수평 배치해 각 건축의 비례와 구조적 특징을 한눈에 비교합니다.</p>
+                        <p id="anno-desc">빛의 교회(절제된 콘크리트 박스), 낙수장(수평 캔틸레버), 유니테 다비타시옹(필로티 수직 도시)을 수평 배치해 각 건축의 비례와 구조적
+                            특징을 한눈에 비교합니다.</p>
                     </div>
 
                     <div class="viewer-specs">
@@ -198,7 +213,8 @@
                     <div>
                         <span class="badge-blue">Learning to Practice</span>
                         <h3 class="rationale-title">설계 의도 및 관점별 30초 브리핑</h3>
-                        <p class="rationale-sub">빛의 교회 · 유니테 다비타시옹 · 낙수장을 탐구하며 익힌 건축 원리가 실제 실무 설계에서 어떻게 실용적으로 확장되는지 4가지 관점으로 정리했습니다.</p>
+                        <p class="rationale-sub">빛의 교회 · 유니테 다비타시옹 · 낙수장을 탐구하며 익힌 건축 원리가 실제 실무 설계에서 어떻게 실용적으로 확장되는지 4가지
+                            관점으로 정리했습니다.</p>
                     </div>
                     <div class="rationale-tabs">
                         <button class="r-tab active" onclick="switchBriefing('concept')">📐 조형 & 공간 개념</button>
@@ -219,17 +235,20 @@
                         <div class="wf-item">
                             <span class="wf-step">01. Drafting &amp; Mass Study</span>
                             <strong>AutoCAD · SketchUp</strong>
-                            <p>빛의 교회·낙수장·유니테 다비타시옹의 비례와 평·단면 질서를 AutoCAD 도면으로 정밀 분석하고, SketchUp으로 초기 매스 볼륨과 시선·동선을 빠르게 스터디합니다.</p>
+                            <p>빛의 교회·낙수장·유니테 다비타시옹의 비례와 평·단면 질서를 AutoCAD 도면으로 정밀 분석하고, SketchUp으로 초기 매스 볼륨과 시선·동선을 빠르게
+                                스터디합니다.</p>
                         </div>
                         <div class="wf-item">
                             <span class="wf-step">02. Parametric &amp; Automation</span>
                             <strong>Grasshopper · Dynamo</strong>
-                            <p>Grasshopper로 자연광 유입 각도와 지형 순응형 매스를 탐색하고, Dynamo를 연계해 Revit BIM 모델의 반복 부재 배치 및 데이터 관리를 자동화합니다.</p>
+                            <p>Grasshopper로 자연광 유입 각도와 지형 순응형 매스를 탐색하고, Dynamo를 연계해 Revit BIM 모델의 반복 부재 배치 및 데이터 관리를
+                                자동화합니다.</p>
                         </div>
                         <div class="wf-item">
                             <span class="wf-step">03. BIM &amp; Coordination</span>
                             <strong>Revit · Navisworks Manage</strong>
-                            <p>Revit으로 구조·재료·설비 정보를 통합 모델링하고, Navisworks Manage로 간섭 검토(Clash Detection)와 시공 순서를 시뮬레이션해 실무 협업 완성도를 높입니다.</p>
+                            <p>Revit으로 구조·재료·설비 정보를 통합 모델링하고, Navisworks Manage로 간섭 검토(Clash Detection)와 시공 순서를 시뮬레이션해
+                                실무 협업 완성도를 높입니다.</p>
                         </div>
                         <div class="wf-item">
                             <span class="wf-step">04. Visualization &amp; Web 3D</span>
@@ -271,4 +290,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>

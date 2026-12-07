@@ -143,7 +143,7 @@ function initThreeViewer() {
 
     // Scene & Camera
     scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0a0c10);
+    scene.background = new THREE.Color(0xf4f4f5);
 
     camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
     camera.position.set(10, 22, 46);
@@ -176,7 +176,7 @@ function initThreeViewer() {
     scene.add(dirLight2);
 
     // Architectural Ground Grid
-    const gridHelper = new THREE.GridHelper(70, 70, 0x5eead4, 0x222a35);
+    const gridHelper = new THREE.GridHelper(70, 70, 0xbbbbbf, 0xe4e4e7);
     gridHelper.position.y = -0.01;
     scene.add(gridHelper);
 
